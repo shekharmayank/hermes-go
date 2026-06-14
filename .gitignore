@@ -1,0 +1,44 @@
+# --- Gradle / Android Studio ---
+*.iml
+.gradle/
+/.kotlin/
+/.idea/
+# Allow the few Android Studio–shared files if they ever exist
+!/.idea/.gitignore
+!/.idea/.name
+
+# --- Build artifacts ---
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+/app/build/
+/app/release/
+
+# --- Local config (NEVER commit) ---
+/local.properties
+local.properties
+keystore.properties
+*.keystore
+*.jks
+*.p12
+google-services.json
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+
+# --- Sensitive / generated secrets ---
+# Avoid accidentally committing user-generated config or dumps:
+*.env
+.env
+secrets/
+
+# --- Developer-tool local state ---
+# opencode CLI local config
+.opencode/
+.claude/
+.copilot/
