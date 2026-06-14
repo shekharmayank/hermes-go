@@ -76,39 +76,14 @@ fun ChatScreen(
         viewModel.loadSession(sessionId)
     }
 
-    val shouldAutoScroll by remember {
-        derivedStateOf {
-            val info = listState.layoutInfo
-            val total = info.totalItemsCount
-            if (total == 0) {
-                false
-            } else {
-                val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: -1
-                lastVisible >= total - 2
-            }
-        }
-    }
-
-    LaunchedEffect(
-        state.messages.size,
-        state.streamedContent,
-        state.toolCards.size,
-        state.isStreaming
-    ) {
-        if (!shouldAutoScroll) return@LaunchedEffect
-        val total = listState.layoutInfo.totalItemsCount
-        if (total > 0) {
-            listState.animateScrollToItem(total - 1)
-        }
-    }
-
     val shouldLoadMore by remember {
         derivedStateOf {
             if (!state.canLoadMore || state.isLoadingMore || state.messages.isEmpty()) {
                 false
             } else {
-                val firstVisible = listState.layoutInfo.visibleItemsInfo.firstOrNull()?.index ?: -1
-                firstVisible <= 1
+                val total = listState.layoutInfo.totalItemsCount
+                val lastVisible = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
+                lastVisible >= total - 3
             }
         }
     }
@@ -200,7 +175,8 @@ fun ChatScreen(
                 LazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(vertical = 8.dp)
+                    contentPadding = PaddingValues(vertical = 8.dp),
+                    reverseLayout = true
                 ) {
                     items(
                         items = chatItems,

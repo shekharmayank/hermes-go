@@ -65,10 +65,6 @@ fun buildChatItems(
     val items = mutableListOf<ChatItem>()
     var lastDay: Long? = null
 
-    if (includeLoadMore) {
-        items.add(ChatItem.LoadingMoreHeader(isLoading = isLoadingMore))
-    }
-
     for (msg in messages) {
         val day = dayBoundary(msg.createdAt)
         if (day != lastDay) {
@@ -91,5 +87,11 @@ fun buildChatItems(
         items.add(ChatItem.StreamingContent(streamedContent))
     }
 
-    return items
+    val reversedItems = items.reversed()
+
+    return if (includeLoadMore) {
+        reversedItems + ChatItem.LoadingMoreHeader(isLoading = isLoadingMore)
+    } else {
+        reversedItems
+    }
 }
